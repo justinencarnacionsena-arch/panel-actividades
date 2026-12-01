@@ -1,0 +1,17 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-principal: #1d4ed8;
+  --color-texto: #172033;
+  --color-borde: #cbd5e1;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--color-texto);
+  line-height: 1.5;
+  margin: 0;
+  padding: 1.5rem;
+}
