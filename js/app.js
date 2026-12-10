@@ -1,5 +1,5 @@
 // La lista de tareas: un arreglo de objetos.
-const tareas = [
+let tareas = [
   { titulo: "Comprar café", prioridad: "alta", estado: "pendiente" },
   { titulo: "Leer", prioridad: "baja", estado: "completada" },
 ];
@@ -103,3 +103,18 @@ formulario.addEventListener("submit", (e) => {
   renderTareas();
   campoTitulo.value = "";
 });
+
+async function cargarTareas() {
+  try {
+    const respuesta = await fetch("datos/actividades.json");
+    if (!respuesta.ok) {
+      throw new Error("No se pudo cargar");
+    }
+    tareas = await respuesta.json();
+    renderTareas();
+  } catch (error) {
+    aviso.textContent = "No se pudieron cargar las tareas. Intenta recargar.";
+  }
+}
+
+cargarTareas();
